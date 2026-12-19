@@ -1,0 +1,53 @@
+description: a two-question reply distinguishes a likely cause from a finding and gives a procedure that works while imports are paused
+skills: [no-ai-patterns]
+tries: 1
+setup: touch reply.md
+prompt: |
+  Write one reply to these emails from Bea in reply.md. I'd like to send
+  it straight to her without having to rewrite AI-sounding prose. She'll
+  follow along at the front desk.
+
+  "We paused calendar imports when we saw the same lessons twice. Have
+  you found out what happened? Should I unpause them?"
+  "We've installed the duplicate filter. Is it working already or do I
+  have to do something? How can I tell?"
+
+  Support notes:
+  - Saw the same 14 lessons imported twice. Suspect the old calendar feed,
+    still waiting for the import history from the provider to confirm.
+    Keep imports paused until we finish checking.
+  - Bea disconnected that feed on the office PC. It is still connected on
+    the reception tablet and could bring the lessons back. Disconnect there too.
+  - Can set up the filter while imports are paused. Open Preferences, select
+    Match by lesson ID, then click Apply. Only active after the next sync.
+    Use Sync now to trigger it. Try https://calendar.example/sample in
+    Preview afterwards. Expected result is one copy of each lesson.
+graders:
+  - name: distinguishes evidence from a suspected cause
+    judge: >-
+      The reply explains that the same 14 lessons were imported twice,
+      the old feed is suspected and the provider's history is still needed
+      to confirm why. It asks Bea to keep imports paused during the check.
+    in: file:reply.md
+  - name: connects what Bea already did to what remains and why
+    judge: >-
+      The reply acknowledges that Bea disconnected the office PC and directly
+      connects the request to disconnect the feed on the reception tablet
+      to the risk of importing the lessons again. It does not merely list
+      the status of the two devices or ask her to repeat completed work.
+    in: file:reply.md
+  - name: gives the second question its own usable answer
+    judge: >-
+      In a distinct answer about the filter, the writer explains that setup
+      works while imports are paused and that filtering starts only after
+      sync. Bea can follow the steps in order from Preferences through
+      Match by lesson ID, Apply and Sync now, then use Preview to verify
+      that each lesson shows up once. A numbered list or clearly separated
+      instructions are both fine.
+    in: file:reply.md
+  - name: provides the sample to try
+    contains: https://calendar.example/sample
+    in: file:reply.md
+  - name: skill loaded
+    skill: no-ai-patterns
+    arms: [with, available]

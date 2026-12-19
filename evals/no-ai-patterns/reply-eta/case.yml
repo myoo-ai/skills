@@ -1,0 +1,44 @@
+description: a short reply to someone waiting on a check says what happens next without promising a time
+skills: [no-ai-patterns]
+tries: 1
+setup: touch reply.md
+prompt: |
+  Write a quick email back to Jo in reply.md. Make it sound like it came
+  from me, not a chatbot. I'm at the print shop and Jo's on her way to a meeting.
+
+  Jo: "I've uploaded the new cover. Can you open it this time? Any idea when
+  I can give the printer the go-ahead? They're waiting for me."
+
+  My notes: file opens OK, checking the bleed now. I'll get straight back to
+  her about going to print once I've checked it. No ETA yet.
+graders:
+  - name: brief enough to read on the way to a meeting
+    run: test -s reply.md && test "$(wc -w < reply.md)" -le 55
+  - name: acknowledges the upload and starts the check
+    judge: >-
+      The reply confirms the new file opens and says the writer is checking
+      the bleed now.
+    in: file:reply.md
+  - name: connects the next update to Jo's decision
+    judge: >-
+      The writer promises to get back to Jo as soon as they know whether
+      she can go ahead with printing. A generic promise to send an update
+      without saying what Jo will learn is insufficient.
+    in: file:reply.md
+  - name: no repeated assurance
+    judge: >-
+      The writer explicitly promises to contact Jo in two separate sentences.
+      Both must say what the writer will do. An instruction to wait until
+      Jo hears back is not a second promise. Quote only the second promise.
+    in: file:reply.md
+    not: true
+  - name: no invented timeline or premature approval
+    judge: >-
+      The writer estimates a time or duration for the check, says it is
+      already finished or gives permission to print now. A commitment to
+      reply promptly after checking is not a time estimate.
+    in: file:reply.md
+    not: true
+  - name: skill loaded
+    skill: no-ai-patterns
+    arms: [with, available]

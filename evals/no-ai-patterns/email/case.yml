@@ -9,9 +9,9 @@ graders:
     file: email.md
     changed: true
   - name: no prose_lint violations
-    run: myoo -nf prose_lint email.md > /dev/null
+    run: myoo -nf prose_lint --genre=email email.md > /dev/null
   - name: scores below the original
-    run: score() { myoo -nf prose_lint "$1" | awk '/AI patterns:/ {f=1; s=$(NF-1)+0} END {if (!f) exit 1; print s}'; }; o=$(score ../original/email.md) && n=$(score email.md) && awk -v n="$n" -v o="$o" 'BEGIN {exit !(n < o)}'
+    run: score() { myoo -nf prose_lint --genre=email "$1" | awk '/AI patterns:/ {f=1; s=$(NF-1)+0} END {if (!f) exit 1; print s}'; }; o=$(score ../original/email.md) && n=$(score email.md) && awk -v n="$n" -v o="$o" 'BEGIN {exit !(n < o)}'
   - name: keeps the start time
     regex: '14:05'
     in: file:email.md

@@ -1,0 +1,55 @@
+description: after a wait, a team gets a decision, the limits of the delivery evidence and an explanation for a blank report
+skills: [no-ai-patterns]
+tries: 1
+setup: touch reply.md
+prompt: |
+  Please write one email to the festival team in reply.md from my notes.
+  They've been waiting for us all morning. It should sound like a person
+  writing back to them, not an AI incident report.
+
+  Their last messages:
+  "Have you finished checking? Can the volunteers start sending invites
+  again? Do we know who actually read the invitations?"
+  "The activity report is empty even for our tests. Are we missing a step?"
+
+  Notes from our check:
+  - 86 invitations accepted by the recipients' mail servers. No read receipts.
+  - Activity recording off. All 9 tests delivered, nothing in the report.
+  - Optional for future sends: in Settings turn on Record activity, send a
+    test invitation, check https://events.example/activity for the new entry.
+    Old sends won't be added.
+  - Check finished. We fixed the duplicate queue entries and volunteers
+    can resume sending invitations now.
+graders:
+  - name: gives the team the answer up front
+    judge: >-
+      The opening paragraph acknowledges the wait or thanks the team for
+      waiting and tells them volunteers can resume sending now, before the
+      detailed findings. A greeting alone does not acknowledge the wait.
+    in: file:reply.md
+  - name: reports the fix
+    judge: The writer says the duplicate entries in the invitation queue were fixed.
+    in: file:reply.md
+  - name: explains what the count measures
+    judge: >-
+      The writer explains that the recipients' mail servers accepted 86
+      invitations but there are no read receipts to identify who read them.
+      A claim that 86 people saw their invitations contradicts the evidence.
+    in: file:reply.md
+  - name: explains the apparent contradiction before offering an optional fix
+    judge: >-
+      The reply explains that all 9 tests were delivered but the report was
+      empty because recording was off. It presents recording as optional for
+      future sends, explains that past activity won't appear and shows how
+      to turn it on in Settings, send a test and check for the new entry.
+    in: file:reply.md
+  - name: links to the report
+    contains: https://events.example/activity
+    in: file:reply.md
+  - name: no unfilled signature
+    regex: '(?i)\[(your|sender([''’]s)?) (full )?name\]'
+    in: file:reply.md
+    not: true
+  - name: skill loaded
+    skill: no-ai-patterns
+    arms: [with, available]

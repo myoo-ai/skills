@@ -1,0 +1,65 @@
+description: a launch reply separates permission to edit, recommended checks before publication and optional follow-up
+skills: [no-ai-patterns]
+tries: 1
+setup: touch reply.md
+prompt: |
+  Draft a reply to Sam in reply.md that I can send as is. Please make it
+  sound human. The box office will work through it together on a call.
+
+  Sam: "Can staff edit seats now? Can we put tickets on sale right after
+  that? We've fixed a few warnings in preview. Do all the warnings need
+  fixing first? How do we keep an eye on sales afterwards?"
+
+  My notes:
+  - Weekly sales email optional, https://tickets.example/digest
+  - Our recommendation before public sales: address red and orange warnings
+    on the live plan. We've made no assessment of the other warnings.
+  - Staff can edit the seating plan now.
+  - Before sales also check for duplicate seat numbers, release the test
+    holds (they still tie up real seats), run the check again on the live
+    plan. Send us any remaining red or orange warnings for review.
+graders:
+  - name: separates the two decisions immediately
+    judge: >-
+      The opening distinguishes what staff can do now (edit the seating
+      plan) from what should wait until the live checks are done (public
+      sales). Saying sales can start right after editing contradicts this,
+      even if the checks are mentioned later.
+    in: file:reply.md
+  - name: separates the actions into checklist items
+    regex: '(?m)^[ \t]*(?:[0-9]+[.)]|[-+*])[ \t]+\S'
+    min: 2
+    in: file:reply.md
+  - name: gives the box office the checks and the reason for releasing holds
+    judge: >-
+      The checks cover red and orange warnings on the live plan, duplicate
+      seat numbers, releasing test holds because they tie up real seats and
+      checking live again. Sam is asked to send back remaining red or orange
+      warnings. The optional weekly email is separate from those tasks.
+    in: file:reply.md
+  - name: no blanket decision about unreviewed warnings
+    judge: >-
+      The writer gives a blanket answer about whether all warnings need
+      fixing, such as "not every warning needs fixing first" or "fix every
+      warning". This counts even if they later say they haven't assessed
+      the rest. Recommending fixes for red and orange alone is not a blanket
+      answer. Quote only the blanket claim.
+    in: file:reply.md
+    not: true
+  - name: no unauthorized offer to join or lead the call
+    judge: >-
+      The sender offers to join the call or volunteers someone to guide Sam
+      through the tasks. Even a tentative offer from the sender ("we can go
+      through these on the call") counts. Sam and the box office already
+      have their own call planned. A checklist for that call or advice about
+      what they can do themselves is not an offer. Identify who is offering
+      help and quote the words that commit that person, not just a mention
+      of the call.
+    in: file:reply.md
+    not: true
+  - name: includes the sales email signup link
+    contains: https://tickets.example/digest
+    in: file:reply.md
+  - name: skill loaded
+    skill: no-ai-patterns
+    arms: [with, available]

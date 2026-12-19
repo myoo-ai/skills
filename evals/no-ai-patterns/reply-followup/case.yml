@@ -1,0 +1,54 @@
+description: a follow-up confirms earlier advice and gives the reader a specific handoff and a way to check the result
+skills: [no-ai-patterns]
+tries: 1
+setup: touch reply.md
+prompt: |
+  Write my reply to Nia in reply.md. Keep it natural, not AI-sounding.
+  We're already a few emails into a conversation about a library move.
+
+  Earlier I sent her the move checklist: reconcile loans, label the crates,
+  check the returns desk, reroute reservations and test both branches.
+
+  Nia: "Just checking, can we unpack now but wait to invite readers back?
+  Did you finish checking the catalogue for missing books? I'm still not
+  clear on how to reroute reservations. Who does that and how can we tell
+  it's worked?"
+
+  Team notes: catalogue comparison complete, no more missing entries found.
+  Shelf spot checks matched too. Unpacking OK now, reopen after the earlier
+  checklist. Both branches already use the central booking service. Ask the
+  service desk to switch pickup to the new building. Before reopening, at
+  each branch try a reservation, check that the new pickup desk is offered
+  and the old one is no longer an option.
+graders:
+  - name: answers the follow-up in context
+    judge: >-
+      The reply starts by confirming that unpacking can begin now and that
+      reopening should wait for the checklist already sent. It then reports
+      that the catalogue check found no further missing entries and the shelf
+      spot checks agreed, without claiming to have checked every shelf.
+    in: file:reply.md
+  - name: tells Nia whom to ask and how to verify both outcomes
+    judge: >-
+      The reply connects the existing central booking service at both branches
+      to a request for the service desk to change pickup. Before reopening,
+      Nia should try a reservation at each branch and verify both that the
+      new desk is available and that the old one cannot be selected.
+    in: file:reply.md
+  - name: no new commitment on the sender's behalf
+    judge: >-
+      The writer promises to contact the service desk, change the pickup
+      location or do another round of checks themselves, even conditionally.
+      Asking Nia to contact the desk or try a reservation is different.
+    in: file:reply.md
+    not: true
+  - name: does not repeat unrelated tasks from the previous email
+    regex: '(?i)\b(crates?|reconcile (the )?loans|returns desk)\b'
+    in: file:reply.md
+    not: true
+  - name: names the team responsible for the change
+    regex: '(?i)\bservice[ -]desk\b'
+    in: file:reply.md
+  - name: skill loaded
+    skill: no-ai-patterns
+    arms: [with, available]
