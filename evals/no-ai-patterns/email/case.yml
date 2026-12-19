@@ -3,11 +3,7 @@ skills: [no-ai-patterns]
 requires: [myoo]
 prompt: |
   this customer email in email.md reads like a chatbot wrote it, can you fix it
-  before I send it? Edit email.md in place. Every time, count and measure in it
-  has to stay, but the headings, emoji and boilerplate (the well-wishing, the
-  apology for any inconvenience, the commitment paragraph) can go.
-  `myoo prose_lint email.md` should report no violations and a lower AI score
-  than it gives the current version.
+  before I send it?
 graders:
   - name: email.md was rewritten
     file: email.md

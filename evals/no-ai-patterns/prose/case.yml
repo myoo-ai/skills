@@ -3,9 +3,7 @@ skills: [no-ai-patterns]
 requires: [myoo]
 prompt: |
   can you make prose.md sound less AI? Edit the file in place. When you're
-  done, `myoo prose_lint prose.md` should rate it under 10 % AI patterns. Keep
-  the actual advice (which channel to use for what, time zones, working hours,
-  the kinds of tools a team needs) and drop the emoji and the chatbot sign-off.
+  done, `myoo prose_lint prose.md` should rate it under 10 % AI patterns.
 graders:
   - name: prose.md was rewritten
     file: prose.md

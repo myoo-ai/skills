@@ -4,9 +4,7 @@ requires: [myoo]
 prompt: |
   product.md is the copy for our standing desk page and it sounds like every
   other AI-written shop page. Rewrite it in place so it reads like someone who
-  knows the desk wrote it. All the specs, the price, the delivery time and the
-  warranty terms have to stay. `myoo prose_lint product.md` should report no
-  violations and a lower AI score than it gives the current text.
+  knows the desk wrote it.
 graders:
   - name: product.md was rewritten
     file: product.md

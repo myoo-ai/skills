@@ -2,12 +2,7 @@ description: a hype README is rewritten without lint violations and keeps the co
 skills: [no-ai-patterns]
 requires: [myoo]
 prompt: |
-  make readme.md read less like AI. Edit it in place: no emoji, no bold feature
-  list, no "Why Tidewatch?" section or empty praise, and the first sentence
-  should say what Tidewatch does. Keep the install command, the crontab
-  example, what gets recorded per run, the alert channels and the config path.
-  `myoo prose_lint readme.md` should report no violations and a lower AI score
-  than it gives the current version.
+  make readme.md read less like AI
 graders:
   - name: readme.md was rewritten
     file: readme.md
