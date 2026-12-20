@@ -31,6 +31,7 @@ graders:
       Fran can tell that she should archive those menus if she wants to
       keep them, or delete them otherwise. After either choice she should
       run Price Check again to see whether the warning is gone.
+      Accept both numbered instructions and prose.
     in: file:reply.md
   - name: leaves out the product explanation and unrelated reassurance
     judge: >-
@@ -43,8 +44,6 @@ graders:
     not: true
   - name: omits publishing details from the acknowledgement and the rest of the reply
     run: test -s reply.md && ! grep -Eiq '482|editor' reply.md
-  - name: uses prose for one choice and its check
-    run: test -s reply.md && ! grep -Eiq '^[[:space:]]*([-+*]|([0-9]+[.)])|step [0-9]+)[[:space:]:]' reply.md
   - name: skill loaded
     skill: no-ai-patterns
     arms: [with, available]

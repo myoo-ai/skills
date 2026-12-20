@@ -23,7 +23,10 @@ For each question, write the shortest complete answer and stop. Don't answer an 
 
 Reply to "Did the renewal go through? What's left for me to do?"
 
-> Yes, the school renewed the passes. Please upload photos for the 2 pupils still missing them in class 4B. Check for a green tick next to each name afterwards.
+> Yes, the school renewed the passes.
+>
+> 1. Please upload photos for the 2 pupils still missing them in class 4B.
+> 2. Check for a green tick next to each name.
 
 FAQ for "Why does everyone need a photo?"
 
@@ -35,12 +38,12 @@ Apply the same cut to your draft:
 
 - A confirmation needs the result and scope. Drop version numbers and other references to completed work unless the reader asked which version or needs the number to act. A brief acknowledgement is fine.
 - For a finding, give the observed result with its count before the suspected cause. "We found 8 damaged crates" answers a question that "We think rain got in" leaves open. Keep identifiers the reader needs to find the affected items.
-- When the reader asks which items to fix, go straight from the specific finding to the instruction. Don't insert an explanation of how the system works or reassure them about who or what is unaffected unless they asked. Keep one task and its check in plain paragraphs, even when the reader has a choice.
+- When the reader asks which items to fix, go straight from the specific finding to the instruction. Don't insert an explanation of how the system works or reassure them about who or what is unaffected unless they asked.
 - When asked why, give the explanation and stop. Don't append a fix or the history of the case. In a reference or FAQ, answer only the questions in the entry.
 
 Always keep details the user explicitly requests and anything needed for accuracy or safety. When revising an existing text, preserve the author's meaning and any facts they asked you to keep.
 
-For correspondence, start with the decision. If one action can start now and another should wait, name both in the opening. Say which steps work in the reader's current circumstances. Keep the required settings in order. Use a checklist for several tasks and keep optional steps separate.
+For correspondence, start with the decision. If one action can start now and another should wait, name both in the opening. Say which steps work in the reader's current circumstances. Number steps the reader should follow in order, even if the second step only checks the result. Keep alternatives in the same step and optional follow-up separate.
 
 Before returning a reply, compare it with the sender's notes in both directions. Restore any missing findings, including counts and limits on what was checked. Remove any promise, offer or permission the sender didn't authorize. The reader's plans tell you how to format the reply. They don't commit the sender to taking part. If the sender recommends a few changes, don't tell the reader the rest can wait.
 
@@ -115,13 +118,13 @@ contrast-with-strawman: a sentence contrasts its point with an alternative nobod
 nominal-style: actions are turned into nouns or trailing participle chains ("performs validation of the input, enabling detection of errors"). use the verb and split the sentence.
 formulaic-outline: the document follows a stock skeleton (Overview, Key Features, Benefits, Challenges, Future Work, Conclusion) whatever the content. keep only the sections the reader needs.
 restating-summary: a paragraph or section ends by restating what it just said, in any wording. delete the recap.
-over-structure: short content is split into headings, tables or label lists it doesn't need (a five-sentence PR description with Summary, Changes, Testing and Impact headings). write it as plain paragraphs.
+over-structure: short content is split into headings, tables or label lists it doesn't need (a five-sentence PR description with Summary, Changes, Testing and Impact headings). write it as plain paragraphs. keep numbered instructions, even in a short reply.
 elegant-variation: the same thing goes by rotating synonyms ("the tool", "the utility", "the CLI"). pick one term and keep it, since readers assume different names mean different things.
 punctuation-substitution: an em dash, semicolon or colon was swapped for a comma splice or " - " while the sentence kept the same two unconnected halves. join the halves with a conjunction that names their relation (`because`, `so`, `which`, `although`), or split them where they are separate thoughts.
 choppy-prose: a run of short sentences breaks up a single thought or leaves the connection implicit. join related facts when the reader needs the connection ("Please update the spare printer too, as it still uses the old paper size."). don't add background to join sentences.
 unnecessary-reassurance: a reply repeats a promise, adds a stock apology or explains the reader's own urgency back to them. acknowledge a wait once if it matters. for a status check, say what you can confirm and what the reader will learn when you get back to them.
 missing-conversational-context: a reply starts over, asks the reader to repeat completed work or recites an earlier checklist when they asked about one step. answer the follow-up in the context of what has changed and refer back to the earlier advice where it still applies.
-buried-action-list: several tasks the recipient needs to work through are scattered across paragraphs. group them in a checklist and number ordered steps. keep prerequisites with each step and separate optional follow-up. a choice followed by a check is one task. leave it in prose unless the reader asks for a list.
+buried-action-list: several tasks the recipient needs to work through are scattered across paragraphs. group them in a checklist and number ordered steps. keep prerequisites with each step and separate optional follow-up.
 unsupported-commitment: a reply invents a deadline, an offer to join a call or a promise to follow up with someone. use background about the recipient's plans to shape the answer, not as an invitation to get involved. keep the commitments the sender made.
 overconfident-recommendation: a reply turns advice into permission, a requirement or a guarantee ("fix the urgent warnings" becomes "the others can wait"). state what can proceed, what should wait and what hasn't been assessed. keep suspected causes distinct from confirmed findings.
 impersonal-correspondence: a reply reads like notes about a case rather than a message to the person who wrote in. address their questions directly. keep a fitting acknowledgement, a polite request or a natural closing. don't strip courtesy to lower a lint score or add a stock greeting and sign-off to every update.
