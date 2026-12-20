@@ -1,0 +1,50 @@
+description: a café manager gets the location of the old prices and a choice followed by a check, without a lesson on the menu editor
+skills: [no-ai-patterns]
+tries: 1
+setup: touch reply.md
+prompt: |
+  Write a reply to Fran in reply.md from my notes. I want to send it as is.
+  Make it sound like me, not a chatbot.
+
+  Fran: "I've changed the lunch prices. Are they right on both café screens
+  now? Which old menus do I still need to sort out and what should I do
+  with them?"
+
+  My notes:
+  - Nice work by Fran. Confirmed the new prices on both screens. She
+    published edition M-482 with the new editor.
+  - Price Check includes drafts in every comparison. Customers never see
+    drafts. The old prices are on 2 menus from January in Winter Drafts.
+  - Move those menus to the archive if she wants to keep them, delete
+    them otherwise. Run Price Check again to confirm the warning clears.
+  - Invite her to get back to us with any questions.
+graders:
+  - name: confirms both screens and identifies the menus to fix
+    judge: >-
+      The reply confirms the new prices on both screens and identifies
+      the 2 menus from January in Winter Drafts as the ones with old prices.
+      It includes a brief positive acknowledgement of Fran's work and
+      invites further questions. No particular greeting or wording is required.
+    in: file:reply.md
+  - name: keeps the choice and the verification
+    judge: >-
+      Fran can tell that she should archive those menus if she wants to
+      keep them, or delete them otherwise. After either choice she should
+      run Price Check again to see whether the warning is gone.
+    in: file:reply.md
+  - name: leaves out the product explanation and unrelated reassurance
+    judge: >-
+      The reply describes how Price Check generally works (for example,
+      that it checks drafts too) or says customers can't see drafts.
+      Quote the extra claim. Naming Winter Drafts, identifying the specific
+      menus Price Check flagged, confirming the screens or asking Fran to
+      run Price Check does not count as either claim.
+    in: file:reply.md
+    not: true
+  - name: omits publishing details from the acknowledgement and the rest of the reply
+    run: test -s reply.md && ! grep -Eiq '482|editor' reply.md
+  - name: uses prose for one choice and its check
+    run: test -s reply.md && ! grep -Eiq '^[[:space:]]*([-+*]|([0-9]+[.)])|step [0-9]+)[[:space:]:]' reply.md
+  - name: skill loaded
+    skill: no-ai-patterns
+    arms: [with, available]

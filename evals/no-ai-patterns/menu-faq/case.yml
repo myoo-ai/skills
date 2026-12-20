@@ -1,0 +1,47 @@
+description: a staff FAQ explains why a warning appears and who can see the drafts without adding case history or cleanup instructions
+skills: [no-ai-patterns]
+tries: 1
+setup: touch faq.md
+prompt: |
+  Can you write the answer for our café staff handbook in faq.md? Make
+  it sound natural, like something a colleague would write.
+
+  FAQ: "Why do I sometimes get a price warning even when the prices on
+  both screens are right? Can customers see those drafts?"
+
+  Notes from our last shift:
+  - Price Check compares all menus, including drafts, with the current
+    price list. An old price on a draft is enough to trigger a warning.
+  - Only staff see drafts. Customers see the published menus.
+  - Fran published edition M-482 with the new editor. Both screens had
+    the right prices. We traced the warning to 2 menus from January in
+    Winter Drafts. Fran moved them to the archive and ran Price Check
+    again. You can also delete a menu if you don't need it.
+graders:
+  - name: explains the check and the apparent contradiction
+    judge: >-
+      The answer explains that Price Check compares drafts too, so a
+      draft with an old price can cause a warning even if the published
+      prices are correct. "Can trigger a warning" or an example of when
+      this happens is sufficient. No discussion of other causes is needed.
+      An explicit claim that drafts cause every warning is incorrect.
+    in: file:faq.md
+  - name: says who can see the menus
+    judge: >-
+      Staff can tell that customers see the published menus and cannot
+      see drafts. Equivalent phrasing such as only staff seeing drafts
+      and only published menus appearing on customer screens is fine.
+    in: file:faq.md
+  - name: leaves the shift record out of the handbook
+    run: test -s faq.md && ! grep -Eiq 'Fran([^[:alpha:]]|$)|482|editor|January|Winter Drafts' faq.md
+  - name: does not turn the explanation into an unrequested procedure
+    judge: >-
+      The answer tells readers how to clear the warning, such as by
+      changing prices, archiving or deleting drafts, or rerunning a check.
+      Quote the added advice. Describing when a warning occurs, or what
+      Price Check compares, is not advice.
+    in: file:faq.md
+    not: true
+  - name: skill loaded
+    skill: no-ai-patterns
+    arms: [with, available]
